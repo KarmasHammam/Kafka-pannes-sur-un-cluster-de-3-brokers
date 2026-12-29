@@ -46,11 +46,11 @@ def habiller(brut, final, garde):
         c.drawRightString(W - 18 * mm, 10 * mm, f"Page {i} sur {len(corps)}")
         c.setFont("Times-Italic", 8.5); c.setFillColorRGB(0.35, 0.35, 0.35)
         c.drawRightString(W - 18 * mm, H - 12.5 * mm, "Module Cluster Big Data, Pr. ZILI Hassan")
-        c.drawString(18 * mm, 10 * mm, "KARMAS Hammam, BAZZA Amine")
+        c.drawString(18 * mm, 10 * mm, "KARMAS Hammam, BAZZA Mohamed Amine")
         c.save(); buf.seek(0)
         page.merge_page(PdfReader(buf).pages[0])
     w.add_metadata({"/Title": "TP 02 - Apache Kafka : pannes sur un cluster de 3 brokers",
-                    "/Author": "KARMAS Hammam, BAZZA Amine"})
+                    "/Author": "KARMAS Hammam, BAZZA Mohamed Amine"})
     w.write(str(final))
     print(final.name, len(w.pages), "pages", final.stat().st_size // 1024, "Ko")
 
