@@ -2,8 +2,9 @@
 
 > Provoquer une puis deux pannes sur un cluster Kafka, observer ce qu'il accepte encore, puis **prouver qu'aucun message confirmé n'a été perdu**.
 
-**Binôme :** KARMAS Hammam et BAZZA Amine
-**Module :** Big Data & Clusters distribués, Pr. Hassan ZILI
+**Binôme :** KARMAS Hammam et BAZZA Amine  
+**Filière :** Master Sécurité IT et Big Data  
+**Module :** Big Data & Clusters distribués, Pr. ZILI Hassan  
 **Rapport :** [Rapport_TP2_Kafka_KARMAS_BAZZA.pdf](rapport/Rapport_TP2_Kafka_KARMAS_BAZZA.pdf) (page de garde et 3 pages), ou la [version sans page de garde](rapport/Rapport_TP2_Kafka_KARMAS_BAZZA_sans_garde.pdf)
 
 ## Résultats en bref
