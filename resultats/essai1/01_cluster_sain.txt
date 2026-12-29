@@ -1,0 +1,21 @@
+hammam@tp2 00:33:38 $ docker compose --profile kafka ps --format "table {{.Name}}\t{{.Image}}\t{{.Status}}"
+k kafka-topics.sh --create --topic transactions --partitions 6 --replication-factor 3
+WARN[0000] project has been loaded without an explicit name from a symlink. Using name "tp2"
+NAME      IMAGE                STATUS
+kafka-1   apache/kafka:4.4.0   Up 46 seconds
+kafka-2   apache/kafka:4.4.0   Up 46 seconds
+kafka-3   apache/kafka:4.4.0   Up 46 seconds
+hammam@tp2 00:33:45 $ k kafka-topics.sh --create --topic transactions --partitions 6 --replication-factor 3
+Created topic transactions.
+hammam@tp2 00:33:47 $ k kafka-topics.sh --describe --topic transactions
+Topic: transactions     TopicId: ybnoh7D8RLO6K5uNxUrh3Q PartitionCount: 6       ReplicationFactor: 3    Configs: min.insync.replicas=2
+        Topic: transactions     Partition: 0    Leader: 3       Replicas: 3,1,2 Isr: 3,1,2      Elr:    LastKnownElr:
+        Topic: transactions     Partition: 1    Leader: 1       Replicas: 1,2,3 Isr: 1,2,3      Elr:    LastKnownElr:
+        Topic: transactions     Partition: 2    Leader: 2       Replicas: 2,3,1 Isr: 2,3,1      Elr:    LastKnownElr:
+        Topic: transactions     Partition: 3    Leader: 3       Replicas: 3,1,2 Isr: 3,1,2      Elr:    LastKnownElr:
+        Topic: transactions     Partition: 4    Leader: 1       Replicas: 1,2,3 Isr: 1,2,3      Elr:    LastKnownElr:
+        Topic: transactions     Partition: 5    Leader: 2       Replicas: 2,3,1 Isr: 2,3,1      Elr:    LastKnownElr:
+hammam@tp2 00:33:53 $ k kafka-configs.sh --describe --all --topic transactions | grep min.insync
+  min.insync.replicas=2 sensitive=false synonyms={DYNAMIC_DEFAULT_BROKER_CONFIG:min.insync.replicas=2, STATIC_BROKER_CONFIG:min.insync.replicas=2, DEF
+AULT_CONFIG:min.insync.replicas=1}
+hammam@tp2 00:33:59 $

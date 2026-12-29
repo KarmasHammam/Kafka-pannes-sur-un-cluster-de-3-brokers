@@ -1,0 +1,38 @@
+hammam@tp2 00:38:55 $ python scripts/producteur_tp2.py
+%4|1798504752.044|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker localhost:9095/3: Broker: Coordinator load in
+progress: retrying
+%6|1798504815.954|FAIL|rdkafka#producer-1| [thrd:localhost:9095/3]: localhost:9095/3: Disconnected: connection closed by peer: receive 0 after POLLIN
+(after 67929ms in state UP)
+%6|1798504858.139|FAIL|rdkafka#producer-1| [thrd:localhost:9094/2]: localhost:9094/2: Disconnected: connection closed by peer: receive 0 after POLLIN
+(after 111316ms in state UP)
+00:41:26 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+00:41:27 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+00:41:28 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+00:41:29 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+00:41:27 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+00:41:28 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+00:41:29 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+00:41:30 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+00:41:31 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+00:41:32 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+00:41:33 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+00:41:34 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+00:41:36 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+00:41:37 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+00:41:38 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+00:41:39 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+00:41:40 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+00:41:41 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+00:41:42 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+00:41:43 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+00:41:44 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+00:41:45 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+00:41:46 échec : KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}
+%0|1798504907.270|FATAL|rdkafka#producer-1| [thrd:localhost:9092/1]: Fatal error: Local: Inconsistent state: Unable to reconstruct MessageSet (current
+ly with 27 message(s)) with msgid range 449..558: last message added has msgid 475: unable to guarantee consistency
+Traceback (most recent call last):
+  File "/mnt/c/Users/pc/OneDrive - etu.univh2c.ma/Documents/A1/S3/Cluster Big Data/TP2/scripts/producteur_tp2.py", line 33, in <module>
+    producteur.produce("transactions", key=tx["carte_id"], value=json.dumps(tx), callback=rapport)
+cimpl.KafkaException: KafkaError{code=_FATAL,val=-150,str="Unable to produce message: Local: Fatal error"}
+hammam@tp2 00:41:47 $ ^C
+hammam@tp2 00:43:48 $

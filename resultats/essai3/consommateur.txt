@@ -1,0 +1,5 @@
+hammam@tp2 00:45:23 $ python scripts/consommateur.py
+%6|1798505202.281|FAIL|rdkafka#consumer-1| [thrd:localhost:9095/3]: localhost:9095/3: Disconnected: connection closed by peer: receive 0 after POLLIN
+(after 66717ms in state UP)
+%6|1798505245.079|FAIL|rdkafka#consumer-1| [thrd:localhost:9094/2]: localhost:9094/2: Disconnected: connection closed by peer: receive 0 after POLLIN
+(after 111382ms in state UP)

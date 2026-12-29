@@ -1,0 +1,3 @@
+présents mais non confirmés : 1
+par partition               : {0: 1}
+par seconde de création     : {'00:47:22': 1}

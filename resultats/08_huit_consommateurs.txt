@@ -1,0 +1,11 @@
+hammam@tp2 00:55:28 $ k kafka-consumer-groups.sh --describe --group controle-montants --members | membres
+CONSUMER-ID       #PARTITIONS
+rdkafka-337a3ede  1
+rdkafka-ddbbdb25  1
+rdkafka-b192a498  1
+rdkafka-37b9e759  1
+rdkafka-45059785  1
+rdkafka-e1c0d07e  0
+rdkafka-e02a8c59  0
+rdkafka-bf718c32  1
+hammam@tp2 00:55:42 $

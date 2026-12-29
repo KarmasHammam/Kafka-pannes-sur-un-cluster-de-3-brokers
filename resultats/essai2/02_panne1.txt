@@ -1,0 +1,12 @@
+hammam@tp2 00:40:12 $ date +%T; docker stop kafka-3; date +%T; sleep 30; k kafka-topics.sh --describe --topic transactions
+00:40:13
+kafka-3
+00:40:17
+Topic: transactions     TopicId: FLcoy3_lSWml9Q8BsgBK3g PartitionCount: 6       ReplicationFactor: 3    Configs: min.insync.replicas=2
+        Topic: transactions     Partition: 0    Leader: 1       Replicas: 1,2,3 Isr: 1,2        Elr:    LastKnownElr:
+        Topic: transactions     Partition: 1    Leader: 2       Replicas: 2,3,1 Isr: 2,1        Elr:    LastKnownElr:
+        Topic: transactions     Partition: 2    Leader: 1       Replicas: 3,1,2 Isr: 1,2        Elr:    LastKnownElr:
+        Topic: transactions     Partition: 3    Leader: 2       Replicas: 2,1,3 Isr: 2,1        Elr:    LastKnownElr:
+        Topic: transactions     Partition: 4    Leader: 1       Replicas: 1,3,2 Isr: 1,2        Elr:    LastKnownElr:
+        Topic: transactions     Partition: 5    Leader: 2       Replicas: 3,2,1 Isr: 2,1        Elr:    LastKnownElr:
+hammam@tp2 00:40:47 $

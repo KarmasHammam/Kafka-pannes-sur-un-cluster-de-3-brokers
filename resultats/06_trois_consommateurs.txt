@@ -1,0 +1,17 @@
+hammam@tp2 00:52:11 $ k kafka-consumer-groups.sh --describe --group controle-montants | colonnes
+TOPIC         PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG  CONSUMER-ID
+transactions  0          906             938             32   -
+transactions  1          816             849             33   -
+transactions  2          634             657             23   -
+transactions  3          789             823             34   -
+transactions  4          978             1024            46   -
+transactions  5          931             970             39   -
+hammam@tp2 00:52:23 $ k kafka-consumer-groups.sh --describe --group controle-montants | colonnes
+TOPIC         PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG  CONSUMER-ID
+transactions  4          1110            1110            0    rdkafka-d6c5d0c5
+transactions  5          1043            1043            0    rdkafka-d6c5d0c5
+transactions  2          715             715             0    rdkafka-7eb836d0
+transactions  3          887             888             1    rdkafka-7eb836d0
+transactions  0          986             986             0    rdkafka-35c9602d
+transactions  1          917             917             0    rdkafka-35c9602d
+hammam@tp2 00:52:41 $

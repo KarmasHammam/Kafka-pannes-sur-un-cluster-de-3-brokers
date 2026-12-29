@@ -1,0 +1,9 @@
+[2026-12-29 00:35:28,071] INFO [RaftManager id=1] Transitioning to Prospective state due to fetch timeout (org.apache.kafka.raft.KafkaRaftClient)
+[2026-12-29 00:35:28,114] INFO [RaftManager id=1] Completed transition to CandidateState(localId=1, localDirectoryId=H5TpSFmENpHCiaXM5CmK8A, epoch=2, epochElection=EpochElection[voterStates=
+[2026-12-29 00:35:28,148] INFO [RaftManager id=1] Completed transition to Leader(localVoterNode=VoterNode(voterKey=ReplicaKey(id=1, directoryId=H5TpSFmENpHCiaXM5CmK8A), listeners=Endpoints(e
+[2026-12-29 00:36:31,912] INFO [RaftManager id=1] Completed transition to ResignedState(localId=1, epoch=2, voters=[1, 2, 3], electionTimeoutMs=1215, unackedVoters=[2, 3], preferredSuccessor
+[2026-12-29 00:36:34,657] INFO [RaftManager id=1] Election timed out before receiving sufficient vote responses to become candidate. Current epoch election state: EpochElection[voterStates={
+[...]
+[2026-12-29 00:38:16,713] INFO [RaftManager id=1] Election timed out before receiving sufficient vote responses to become candidate. Current epoch election state: EpochElection[voterStates={
+[2026-12-29 00:38:16,826] INFO [RaftManager id=1] Completed transition to CandidateState(localId=1, localDirectoryId=H5TpSFmENpHCiaXM5CmK8A, epoch=4, epochElection=EpochElection[voterStates=
+[2026-12-29 00:38:16,856] INFO [RaftManager id=1] Completed transition to Leader(localVoterNode=VoterNode(voterKey=ReplicaKey(id=1, directoryId=H5TpSFmENpHCiaXM5CmK8A), listeners=Endpoints(e

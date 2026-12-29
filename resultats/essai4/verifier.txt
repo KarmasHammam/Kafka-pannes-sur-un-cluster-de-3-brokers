@@ -1,0 +1,6 @@
+messages dans Kafka           : 704
+messages confirmés            : 666
+confirmés mais absents        : 0
+présents mais non confirmés   : 38
+doublons                      : 0
+cartes sur plusieurs partitions : 0

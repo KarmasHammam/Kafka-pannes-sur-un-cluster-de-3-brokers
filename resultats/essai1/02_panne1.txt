@@ -1,0 +1,27 @@
+hammam@tp2 00:35:24 $ date +%T; docker stop kafka-3; date +%T; sleep 30; k kafka-topics.sh --describe --topic transactions; k kafka-consumer-groups.sh
+ --describe --group controle-montants
+00:35:25
+kafka-3
+00:35:28
+Topic: transactions     TopicId: ybnoh7D8RLO6K5uNxUrh3Q PartitionCount: 6       ReplicationFactor: 3    Configs: min.insync.replicas=2
+        Topic: transactions     Partition: 0    Leader: 1       Replicas: 3,1,2 Isr: 1,2        Elr:    LastKnownElr:
+        Topic: transactions     Partition: 1    Leader: 1       Replicas: 1,2,3 Isr: 1,2        Elr:    LastKnownElr:
+        Topic: transactions     Partition: 2    Leader: 2       Replicas: 2,3,1 Isr: 2,1        Elr:    LastKnownElr:
+        Topic: transactions     Partition: 3    Leader: 1       Replicas: 3,1,2 Isr: 1,2        Elr:    LastKnownElr:
+        Topic: transactions     Partition: 4    Leader: 1       Replicas: 1,2,3 Isr: 1,2        Elr:    LastKnownElr:
+        Topic: transactions     Partition: 5    Leader: 2       Replicas: 2,3,1 Isr: 2,1        Elr:    LastKnownElr:
+GROUP             TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST
+    CLIENT-ID
+controle-montants transactions    0          386             386             0               rdkafka-8b12c510-7e0c-4b42-a6cd-8a983489628e /172.18.0.1
+    rdkafka
+controle-montants transactions    1          389             389             0               rdkafka-8b12c510-7e0c-4b42-a6cd-8a983489628e /172.18.0.1
+    rdkafka
+controle-montants transactions    2          260             260             0               rdkafka-8b12c510-7e0c-4b42-a6cd-8a983489628e /172.18.0.1
+    rdkafka
+controle-montants transactions    3          329             329             0               rdkafka-8b12c510-7e0c-4b42-a6cd-8a983489628e /172.18.0.1
+    rdkafka
+controle-montants transactions    4          387             387             0               rdkafka-8b12c510-7e0c-4b42-a6cd-8a983489628e /172.18.0.1
+    rdkafka
+controle-montants transactions    5          388             388             0               rdkafka-8b12c510-7e0c-4b42-a6cd-8a983489628e /172.18.0.1
+    rdkafka
+hammam@tp2 00:36:01 $

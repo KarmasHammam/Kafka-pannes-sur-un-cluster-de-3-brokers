@@ -1,0 +1,11 @@
+hammam@tp2 00:36:22 $ k kafka-metadata-quorum.sh describe --status
+ClusterId:              4L6g3nShT-eMCtK--X86sw
+LeaderId:               1
+LeaderEpoch:            2
+HighWatermark:          558
+MaxFollowerLag:         559
+MaxFollowerLagTimeMs:   -1
+CurrentVoters:          [{"id": 1, "endpoints": ["CONTROLLER://kafka-1:9093"]}, {"id": 2, "endpoints": ["CONTROLLER://kafka-2:9093"]}, {"id": 3, "endp
+oints": ["CONTROLLER://kafka-3:9093"]}]
+CurrentObservers:       []
+hammam@tp2 00:36:25 $

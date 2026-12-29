@@ -1,0 +1,20 @@
+hammam@tp2 00:38:12 $ date +%T; docker start kafka-2 kafka-3; date +%T
+00:38:12
+kafka-2
+kafka-3
+00:38:13
+hammam@tp2 00:38:13 $ k kafka-topics.sh --describe --topic transactions; python scripts/verifier.py
+Topic: transactions     TopicId: ybnoh7D8RLO6K5uNxUrh3Q PartitionCount: 6       ReplicationFactor: 3    Configs: min.insync.replicas=2
+        Topic: transactions     Partition: 0    Leader: 1       Replicas: 3,1,2 Isr: 1,2,3      Elr:    LastKnownElr:
+        Topic: transactions     Partition: 1    Leader: 1       Replicas: 1,2,3 Isr: 1,2,3      Elr:    LastKnownElr:
+        Topic: transactions     Partition: 2    Leader: 1       Replicas: 2,3,1 Isr: 1,2,3      Elr:    LastKnownElr:
+        Topic: transactions     Partition: 3    Leader: 1       Replicas: 3,1,2 Isr: 1,2,3      Elr:    LastKnownElr:
+        Topic: transactions     Partition: 4    Leader: 1       Replicas: 1,2,3 Isr: 1,2,3      Elr:    LastKnownElr:
+        Topic: transactions     Partition: 5    Leader: 1       Replicas: 2,3,1 Isr: 1,2,3      Elr:    LastKnownElr:
+messages dans Kafka           : 2670
+messages confirmés            : 2664
+confirmés mais absents        : 0
+présents mais non confirmés   : 6
+doublons                      : 0
+cartes sur plusieurs partitions : 0
+hammam@tp2 00:38:25 $

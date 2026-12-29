@@ -1,0 +1,10 @@
+hammam@tp2 00:33:38 $ python scripts/consommateur.py
+%6|1798504527.613|FAIL|rdkafka#consumer-1| [thrd:localhost:9095/3]: localhost:9095/3: Disconnected: connection closed by peer: receive 0 after POLLIN
+(after 69556ms in state UP)
+%6|1798504588.292|FAIL|rdkafka#consumer-1| [thrd:localhost:9094/2]: localhost:9094/2: Disconnected: connection closed by peer: receive 0 after POLLIN
+(after 134188ms in state UP)
+Traceback (most recent call last):
+  File "/mnt/c/Users/pc/OneDrive - etu.univh2c.ma/Documents/A1/S3/Cluster Big Data/TP2/scripts/consommateur.py", line 22, in <module>
+    c.commit(message=msg, asynchronous=False)
+cimpl.KafkaException: KafkaError{code=COORDINATOR_NOT_AVAILABLE,val=15,str="Commit failed: Broker: Coordinator not available"}
+hammam@tp2 00:36:56 $

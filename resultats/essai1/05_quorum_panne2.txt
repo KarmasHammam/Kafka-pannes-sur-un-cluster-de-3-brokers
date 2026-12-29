@@ -1,0 +1,7 @@
+hammam@tp2 00:37:38 $ date +%T; docker ps --format "{{.Names}} {{.Status}}"; timeout 25 docker exec kafka-1 /opt/kafka/bin/kafka-metadata-quorum.sh --
+bootstrap-server kafka-1:19092 describe --status 2>&1 | cut -c1-200 | head -12; date +%T
+00:37:38
+kafka-1 Up 4 minutes
+Terminated
+00:38:02
+hammam@tp2 00:38:02 $
