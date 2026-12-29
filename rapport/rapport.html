@@ -1,72 +1,105 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><title>TP2 Kafka - Pannes sur un cluster de 3 brokers</title>
 <style>
-@page{size:A4;margin:11mm 14mm 11mm}
+@page{size:A4;margin:20mm 18mm 18mm}
+@page garde{margin:0}
+:root{--ac:#1f3864;--ink:#1d2733}
 *{box-sizing:border-box}
-body{font:9.6pt/1.36 "Segoe UI",Calibri,sans-serif;color:#1d2733;margin:0}
-header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1f3864;padding-bottom:5px;margin-bottom:6px}
-h1{font-size:15.5pt;margin:0;color:#1f3864;line-height:1.15}
-header p{margin:2px 0 0;color:#4a5868;font-size:9pt}.noms{text-align:right;font-weight:600;color:#1d2733;white-space:nowrap}
-h2{font-size:11.3pt;color:#1f3864;margin:9px 0 3px;break-after:avoid}
-p{margin:3px 0}ul{margin:2px 0 3px;padding-left:16px}li{margin:1px 0}
-code{font:8.5pt Consolas,monospace;background:#eef2f7;padding:0 2px;border-radius:2px}
-figure{margin:5px 0 4px;break-inside:avoid;text-align:center}figure img{max-width:100%;border-radius:3px;display:block;margin:0 auto}
-figcaption{font-size:8.1pt;color:#4a5868;margin-top:2px}
-.pred{background:#f1f5fb;border-left:3px solid #1f3864;padding:3px 8px;margin:4px 0;break-inside:avoid}
-table{border-collapse:collapse;width:100%;margin:4px 0;font-size:8.7pt;break-inside:avoid}
-th,td{border:1px solid #ccd5e0;padding:2px 6px;text-align:left}th{background:#e8eef6;color:#1f3864}td.n,th.n{text-align:right}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
-.syn{border:1px solid #1f3864;border-radius:3px;padding:4px 9px;break-inside:avoid}
+body{font:9.7pt/1.34 Cambria,Georgia,serif;color:var(--ink);margin:0;-webkit-print-color-adjust:exact}
+.garde{page:garde;width:210mm;height:296.5mm;padding:24mm 24mm 18mm;display:flex;flex-direction:column;align-items:center;text-align:center;break-after:page}
+.garde .univ{font-size:17pt;font-weight:700;color:var(--ac)}
+.garde .module{font-size:11.5pt;color:#444;margin-top:5px}
+.garde .regle{width:100%;border-top:1px solid var(--ac);margin-top:12mm}
+.garde .type{margin-top:26mm;font-size:13pt;letter-spacing:3px;text-transform:uppercase;color:#444}
+.garde .titre{margin-top:9mm;width:100%;border-top:2.5px solid var(--ac);border-bottom:2.5px solid var(--ac);padding:10mm 0}
+.garde h1{font-size:31pt;color:var(--ac);margin:0;line-height:1.15}
+.garde .sous{font-size:15.5pt;font-style:italic;color:#333;margin-top:4mm}
+.garde .theme{margin-top:10mm;font-size:12.5pt;line-height:1.5;color:#444;max-width:150mm}
+.garde .gens{margin-top:auto;width:100%;display:flex;justify-content:space-between;text-align:left}
+.garde .gens .d{text-align:right}
+.garde label{display:block;font-size:11.5pt;font-style:italic;color:#555;margin-bottom:4px}
+.garde .gens b{display:block;font-size:14.5pt;line-height:1.45}
+.garde .bas{width:100%;margin-top:16mm;border-top:1px solid var(--ac);padding-top:5mm;font-size:12pt;color:#333}
+.entete{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4px}
+.entete b{font-size:14pt;color:var(--ac)}.entete span{font-weight:700}
+h2{font-size:13pt;color:var(--ac);margin:10px 0 5px;padding-bottom:2px;border-bottom:1.2px solid #8ea0bf;break-after:avoid}
+h2 .n{margin-right:7px}
+table{break-before:avoid}
+p{margin:4px 0;text-align:justify}ul{margin:3px 0 4px;padding-left:15px}li{margin:2px 0}
+code{font:8.4pt Consolas,monospace;background:#f0f3f8;padding:0 2px;border-radius:2px;white-space:nowrap}
+figure{margin:6px 0 5px;break-inside:avoid;text-align:center}
+figure img{max-width:100%;display:block;margin:0 auto;border:1px solid #1f3864;border-radius:3px}
+figcaption{font-size:8.5pt;font-style:italic;color:#4a5868;margin-top:3px}
+.pred{background:#f3f6fb;border-left:3.5px solid var(--ac);padding:4px 10px;margin:5px 0;break-inside:avoid}
+.pred b{color:var(--ac)}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:9pt;break-inside:avoid}
+th,td{border:1px solid #c3ccd9;padding:3px 7px;text-align:left}
+th{background:var(--ac);color:#fff}tr:nth-child(odd) td{background:#f5f8fc}td.n,th.n{text-align:right}
+tr.cle td{background:#dfe8f5;font-weight:700}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:start}
+.syn{border:1.2px solid var(--ac);background:#f8fafd;border-radius:3px;padding:6px 11px;break-inside:avoid;text-align:justify}
 </style></head><body>
-<header><div><h1>TP2 : pannes sur un cluster Kafka de 3 brokers</h1><p>Module Big Data &amp; Clusters distribués, Pr. Hassan ZILI. Expérience du 29/12/2026, Kafka 4.4.0 (KRaft), Docker.</p></div>
-<p class="noms">KARMAS Hammam<br>BAZZA Amine</p></header>
+<!--GARDE--><section class="garde">
+<div class="univ">Université Hassan II de Casablanca</div>
+<div class="module">Module : Cluster Big Data, Big Data &amp; Clusters Distribués</div>
+<div class="regle"></div>
+<div class="type">Rapport de travaux pratiques</div>
+<div class="titre"><h1>TP 02 : Apache Kafka</h1><div class="sous">Pannes sur un cluster de 3 brokers</div></div>
+<div class="theme">Provoquer une puis deux pannes, observer ce que le cluster accepte encore, et prouver qu’aucun paiement confirmé n’a été perdu</div>
+<div class="gens"><div><label>Réalisé par :</label><b>KARMAS Hammam</b><b>BAZZA Amine</b></div><div class="d"><label>Encadré par :</label><b>Pr. Hassan ZILI</b></div></div>
+<div class="bas">Année universitaire 2026 – 2027</div>
+</section><!--/GARDE-->
+<!--ENTETE--><div class="entete"><b>Pannes sur un cluster Kafka de 3 brokers</b><span>KARMAS Hammam, BAZZA Amine</span></div><!--/ENTETE-->
 
-<h2>1. Cluster sain et lancement du flux (étapes 1 et 2)</h2>
-<figure><img src="img/e1.png" style="width:92%"><figcaption>Figure 1. <code>--describe</code> du cluster sain : 6 partitions, 3 répliques, <code>min.insync.replicas=2</code>.</figcaption></figure>
-<p><b>Lecture.</b> kafka-3 est leader des partitions 0 et 3, kafka-1 des partitions 1 et 4, kafka-2 des partitions 2 et 5 : la charge d'écriture est équilibrée, 2 leaders par broker. <code>Replicas</code> donne les brokers où chaque copie est placée (le premier est le leader préféré) et <code>Isr</code> les copies à jour : ici les 3, donc le cluster est sain. Le producteur (<code>acks=all</code>, environ 20 paiements/s) et le consommateur ont tourné plus d'une minute sans erreur.</p>
 
-<h2>2. Première panne : arrêt de kafka-3 (étape 3)</h2>
-<div class="pred"><b>Prédiction écrite à 00:34:16, avant la panne.</b> Les partitions 0 et 3 passent à kafka-1 ; l'ISR tombe à 2 copies (1 et 2) sur les 6 partitions ; le producteur ne signale aucun échec, car 2 copies suffisent.</div>
-<figure><img src="img/e3.png" style="width:92%"><figcaption>Figure 2. <code>--describe</code> 30 s après <code>docker stop kafka-3</code> (lancé à 00:35:25).</figcaption></figure>
-<p><b>Observé : prédiction exacte.</b> En moins d'une seconde, kafka-1 devient leader des partitions 0 et 3, et l'ISR passe à {1, 2} partout. <code>Replicas</code> ne change pas : kafka-3 garde sa place et se resynchronisera à son retour. <b>Aucun échec de livraison</b> : le client voit une déconnexion de <code>localhost:9095</code>, recharge les métadonnées et réessaie auprès du nouveau leader. Les 2 copies restantes satisfont <code>min.insync.replicas=2</code>, et 2 contrôleurs sur 3 forment encore une majorité, qui peut valider l'élection. Le journal de kafka-1 montre d'ailleurs qu'il devient contrôleur actif à 00:35:28, kafka-3 l'étant auparavant.</p>
+<h2><span class="n">01.</span>Cluster sain et lancement du flux (étapes 1 et 2)</h2>
+<figure><svg viewBox="0 0 680 84" width="100%" font-family="Cambria,Georgia,serif" font-size="10"><rect x="59.6" y="35" width="158.3" height="15" fill="#2e7d5b"/><text x="138.7" y="46" text-anchor="middle" fill="#fff" font-size="9.5">3 copies</text><rect x="217.8" y="35" width="139.6" height="15" fill="#d08a1d"/><text x="287.6" y="46" text-anchor="middle" fill="#fff" font-size="9.5">2 copies : écritures acceptées</text><rect x="357.5" y="35" width="265.3" height="15" fill="#b23a3a"/><text x="482.0" y="46" text-anchor="middle" fill="#fff" font-size="9.5">1 copie : écritures refusées</text><rect x="622.8" y="35" width="30.3" height="15" fill="#2e7d5b"/><text x="621.6" y="46" text-anchor="middle" fill="#fff" font-size="9.5"></text><line x1="59.6" x2="59.6" y1="28" y2="35" stroke="#1d2733"/><text x="59.6" y="13" text-anchor="middle" font-weight="700">00:34:17</text><text x="59.6" y="24" text-anchor="middle" fill="#4a5868">flux lancé</text><line x1="217.8" x2="217.8" y1="50" y2="57" stroke="#1d2733"/><text x="217.8" y="67" text-anchor="middle" font-weight="700">00:35:25</text><text x="217.8" y="78" text-anchor="middle" fill="#4a5868">arrêt kafka-3</text><line x1="357.5" x2="357.5" y1="28" y2="35" stroke="#1d2733"/><text x="357.5" y="13" text-anchor="middle" font-weight="700">00:36:25</text><text x="357.5" y="24" text-anchor="middle" fill="#4a5868">arrêt kafka-2</text><line x1="424.9" x2="424.9" y1="50" y2="57" stroke="#1d2733"/><text x="424.9" y="67" text-anchor="middle" font-weight="700">00:36:54</text><text x="424.9" y="78" text-anchor="middle" fill="#4a5868">1er échec</text><line x1="478.5" x2="478.5" y1="28" y2="35" stroke="#1d2733"/><text x="478.5" y="13" text-anchor="middle" font-weight="700">00:37:17</text><text x="478.5" y="24" text-anchor="middle" fill="#4a5868">arrêt producteur</text><line x1="606.5" x2="606.5" y1="50" y2="57" stroke="#1d2733"/><text x="606.5" y="67" text-anchor="middle" font-weight="700">00:38:12</text><text x="606.5" y="78" text-anchor="middle" fill="#4a5868">retour des 2</text><line x1="622.8" x2="622.8" y1="28" y2="35" stroke="#1d2733"/><text x="628.8" y="13" text-anchor="middle" font-weight="700">00:38:19</text><text x="628.8" y="24" text-anchor="middle" fill="#4a5868">ISR complet</text></svg><figcaption>Figure 1. Chronologie mesurée de l’essai 1 : nombre de copies à jour et effet sur les écritures.</figcaption></figure>
+<figure><img src="img/e1.png" style="width:92%"><figcaption>Figure 2. <code>--describe</code> du cluster sain : 6 partitions, 3 répliques, <code>min.insync.replicas=2</code>.</figcaption></figure>
+<p><b>Lecture.</b> kafka-3 est leader des partitions 0 et 3, kafka-1 des partitions 1 et 4, kafka-2 des partitions 2 et 5 : la charge d’écriture est équilibrée, 2 leaders par broker. <code>Replicas</code> donne les brokers où chaque copie est placée (le premier est le leader préféré) et <code>Isr</code> les copies à jour : ici les 3, donc le cluster est sain. Expérience du 29/12/2026, Kafka 4.4.0 en mode KRaft sous Docker. Le producteur (<code>acks=all</code>, environ 20 paiements/s) et le consommateur ont tourné plus d’une minute sans erreur.</p>
 
-<h2>3. Deuxième panne : arrêt de kafka-2 (étape 4)</h2>
-<div class="pred"><b>Prédiction écrite à 00:36:21, avant la panne.</b> Plus aucun paiement confirmé ; échecs visibles après environ 30 s ; le consommateur s'arrête sur une erreur au commit ; avec 1 contrôleur sur 3, plus d'élection possible et un <code>--describe</code> en échec ou ancien.</div>
-<figure><img src="img/e4a.png" style="width:92%"><figcaption>Figure 3. <code>--describe</code> 45 s après <code>docker stop kafka-2</code> (lancé à 00:36:25) : il ne reste que kafka-1 dans l'ISR.</figcaption></figure>
-<figure><img src="img/e4b.png" style="width:100%"><figcaption>Figure 4. En haut le producteur (échecs, puis erreur fatale), en bas le consommateur, arrêté par le commit.</figcaption></figure>
-<p><b>Observé : prédiction confirmée sur les écritures, le délai et le quorum, en partie sur le consommateur.</b> Le <code>--describe</code>, lui, a répondu.</p>
+<h2><span class="n">02.</span>Première panne : arrêt de kafka-3 (étape 3)</h2>
+<div class="pred"><b>Prédiction écrite à 00:34:16, avant la panne.</b> Les partitions 0 et 3 passent à kafka-1 ; l’ISR tombe à 2 copies (1 et 2) sur les 6 partitions ; le producteur ne signale aucun échec, car 2 copies suffisent.</div>
+<figure><img src="img/e3.png" style="width:92%"><figcaption>Figure 3. <code>--describe</code> 30 s après <code>docker stop kafka-3</code> (lancé à 00:35:25).</figcaption></figure>
+<p><b>Observé : prédiction exacte.</b> En moins d’une seconde, kafka-1 devient leader des partitions 0 et 3, et l’ISR passe à {1, 2} partout. <code>Replicas</code> ne change pas : kafka-3 garde sa place et se resynchronisera à son retour. <b>Aucun échec de livraison</b> : le client voit une déconnexion de <code>localhost:9095</code>, recharge les métadonnées et réessaie auprès du nouveau leader. Les 2 copies restantes satisfont <code>min.insync.replicas=2</code>, et 2 contrôleurs sur 3 forment encore une majorité, qui peut valider l’élection. Le journal de kafka-1 montre d’ailleurs qu’il devient contrôleur actif à 00:35:28, kafka-3 l’étant auparavant.</p>
+
+<h2><span class="n">03.</span>Deuxième panne : arrêt de kafka-2 (étape 4)</h2>
+<div class="pred"><b>Prédiction écrite à 00:36:21, avant la panne.</b> Plus aucun paiement confirmé ; échecs visibles après environ 30 s ; le consommateur s’arrête sur une erreur au commit ; avec 1 contrôleur sur 3, plus d’élection possible et un <code>--describe</code> en échec ou ancien.</div>
+<figure><img src="img/e4a.png" style="width:92%"><figcaption>Figure 4. <code>--describe</code> 45 s après <code>docker stop kafka-2</code> (lancé à 00:36:25) : il ne reste que kafka-1 dans l’ISR.</figcaption></figure>
+<figure><img src="img/e4b.png" style="width:100%"><figcaption>Figure 5. En haut le producteur (échecs, puis erreur fatale), en bas le consommateur, arrêté par le commit.</figcaption></figure>
+<p><b>Observé : prédiction confirmée sur les écritures, le délai et le quorum, en partie sur le consommateur.</b> Le <code>--describe</code>, lui, a répondu.</p>
 <ul>
-<li><b>Écritures refusées.</b> L'ISR vaut {1}, soit 1 copie pour un minimum de 2 : le leader rejette chaque écriture. Le producteur réessaie en silence, puis déclare le premier échec à <b>00:36:54, soit 29 s après l'arrêt</b> : c'est <code>delivery.timeout.ms=30000</code>. Kafka préfère refuser un paiement plutôt que confirmer une copie unique.</li>
-<li><b>Consommateur : arrêt sur une erreur, pas sur la lecture.</b> Les messages déjà écrits restent lisibles sur kafka-1, mais <code>commit()</code> écrit dans <code>__consumer_offsets</code>, soumis lui aussi à 2 copies. Il échoue à 00:36:56 (<code>COORDINATOR_NOT_AVAILABLE</code>) et l'exception arrête le script. Ce n'est pas systématique : dans les essais 2 et 3, le consommateur est resté en attente, sans planter.</li>
-<li><b>Quorum KRaft perdu.</b> Il reste <b>1 contrôleur sur 3</b>, alors que la majorité est de 2. Dans son journal, kafka-1 abandonne son rôle de contrôleur actif à 00:36:31, puis relance des élections sans recevoir assez de votes jusqu'au retour des autres. Plus aucun changement de leader, d'ISR ou de topic n'est possible.</li>
-<li><b>Pourquoi <code>--describe</code> répond quand même.</b> kafka-1 répond avec sa copie locale des métadonnées, figée au dernier état validé avant la perte du quorum. Une nouvelle panne n'y apparaîtrait pas. À l'inverse, <code>kafka-metadata-quorum.sh</code>, qui doit joindre le contrôleur actif, n'a rien renvoyé en 25 s.</li>
-<li><b>Imprévu : le producteur s'arrête.</b> À 00:37:17, <code>producteur_tp2.py</code> lève une erreur fatale : une partie d'un lot a expiré, et le producteur idempotent ne peut plus renvoyer ce lot à l'identique sans risquer un trou ou un doublon. Cela s'est reproduit à chaque essai de ce script.</li>
+<li><b>Écritures refusées.</b> L’ISR vaut {1}, soit 1 copie pour un minimum de 2 : le leader rejette chaque écriture. Le producteur réessaie en silence, puis déclare le premier échec à <b>00:36:54, soit 29 s après l’arrêt</b> : c’est <code>delivery.timeout.ms=30000</code>. Kafka préfère refuser un paiement plutôt que confirmer une copie unique.</li>
+<li><b>Consommateur : arrêt sur une erreur, pas sur la lecture.</b> Les messages déjà écrits restent lisibles sur kafka-1, mais <code>commit()</code> écrit dans <code>__consumer_offsets</code>, soumis lui aussi à 2 copies. Il échoue à 00:36:56 (<code>COORDINATOR_NOT_AVAILABLE</code>) et l’exception arrête le script. Ce n’est pas systématique : dans les essais 2 et 3, le consommateur est resté en attente, sans planter.</li>
+<li><b>Quorum KRaft perdu.</b> Il reste <b>1 contrôleur sur 3</b>, alors que la majorité est de 2. Dans son journal, kafka-1 abandonne son rôle de contrôleur actif à 00:36:31, puis relance des élections sans recevoir assez de votes jusqu’au retour des autres. Plus aucun changement de leader, d’ISR ou de topic n’est possible.</li>
+<li><b>Pourquoi <code>--describe</code> répond quand même.</b> kafka-1 répond avec sa copie locale des métadonnées, figée au dernier état validé avant la perte du quorum. Une nouvelle panne n’y apparaîtrait pas. À l’inverse, <code>kafka-metadata-quorum.sh</code>, qui doit joindre le contrôleur actif, n’a rien renvoyé en 25 s.</li>
+<li><b>Imprévu : le producteur s’arrête.</b> À 00:37:17, <code>producteur_tp2.py</code> lève une erreur fatale : une partie d’un lot a expiré, et le producteur idempotent ne peut plus renvoyer ce lot à l’identique sans risquer un trou ou un doublon. Cela s’est reproduit à chaque essai de ce script.</li>
 </ul>
 
-<h2>4. Retour des brokers et preuve (étape 5)</h2>
-<figure><img src="img/e5.png" style="width:86%"><figcaption>Figure 5. Retour des brokers, <code>--describe</code> et sortie de <code>verifier.py</code> (essai 1).</figcaption></figure>
-<p>Comme le producteur fourni s'arrête pendant la panne, nous avons refait la séquence : à l'identique (essai 2), puis avec une variante (essai 3) où un seul réglage est ajouté, <code>batch.num.messages=1</code>, pour qu'un lot ne puisse plus expirer en partie. Dans l'essai 3, le dernier échec affiché date de 00:49:30, l'ISR est complet à 00:49:31, puis les envois reprennent seuls pendant plus de 40 s jusqu'au Ctrl+C.</p>
+<h2><span class="n">04.</span>Retour des brokers et preuve (étape 5)</h2>
+<figure><img src="img/e5.png" style="width:86%"><figcaption>Figure 6. Retour des brokers, <code>--describe</code> et sortie de <code>verifier.py</code> (essai 1).</figcaption></figure>
+<p>Comme le producteur fourni s’arrête pendant la panne, nous avons refait la séquence : à l’identique (essai 2), puis avec une variante (essai 3) où un seul réglage est ajouté, <code>batch.num.messages=1</code>, pour qu’un lot ne puisse plus expirer en partie. Dans l’essai 3, le dernier échec affiché date de 00:49:30, l’ISR est complet à 00:49:31, puis les envois reprennent seuls pendant plus de 40 s jusqu’au Ctrl+C.</p>
+<p><b>Tableau 1. Mesures des trois essais complets.</b></p>
 <table><tr><th>Mesure</th><th class="n">Essai 1 (script fourni)</th><th class="n">Essai 2 (script fourni)</th><th class="n">Essai 3 (variante)</th></tr>
-<tr><td>Premier échec après l'arrêt de kafka-2</td><td class="n">29 s</td><td class="n">31 s</td><td class="n">29 s</td></tr>
-<tr><td>ISR complet après <code>docker start</code></td><td class="n">7 s</td><td class="n">4 s</td><td class="n">6 s</td></tr>
+<tr><td>Premier échec après l’arrêt de kafka-2</td><td class="n">29 s</td><td class="n">31 s</td><td class="n">29 s</td></tr>
+<tr><td>ISR complet après <code>docker start</code></td><td class="n">7 s</td><td class="n">4 s</td><td class="n">6 s</td></tr>
 <tr><td>Messages dans Kafka / confirmés</td><td class="n">2670 / 2664</td><td class="n">2140 / 1998</td><td class="n">3618 / 3617</td></tr>
-<tr><td><b>Confirmés mais absents (perdus)</b></td><td class="n"><b>0</b></td><td class="n"><b>0</b></td><td class="n"><b>0</b></td></tr>
+<tr class="cle"><td>Confirmés mais absents (perdus)</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
 <tr><td>Présents mais non confirmés</td><td class="n">6</td><td class="n">142</td><td class="n">1</td></tr>
 <tr><td>Doublons / cartes sur plusieurs partitions</td><td class="n">0 / 0</td><td class="n">0 / 0</td><td class="n">0 / 0</td></tr></table>
 <ul>
-<li><b>Aucun message confirmé n'a été perdu</b>, quel que soit l'essai. Une confirmation exige au moins 2 copies à jour, et le leader est toujours choisi parmi elles.</li>
-<li><b>Présent mais déclaré en échec :</b> le leader a écrit le message dans son journal, mais la confirmation n'est jamais arrivée, car la deuxième copie a disparu entre-temps. Le producteur ne peut pas distinguer ce cas d'une vraie perte et déclare l'échec. Un essai 4 court le confirme : ses 38 messages de ce type ont tous été créés entre 00:54:04 et 00:54:06, au moment précis où kafka-2 s'arrêtait. Une application qui renverrait ces paiements créerait des doublons : il faut dédupliquer sur <code>tx_id</code>.</li>
-<li><b>Rôle de la clé.</b> La dernière ligne vaut 0 : chaque carte reste sur une seule partition, même pendant les pannes, car la partition dépend du hachage de la clé et non du leader. L'ordre des paiements d'une carte est donc conservé.</li>
+<li><b>Aucun message confirmé n’a été perdu</b>, quel que soit l’essai. Une confirmation exige au moins 2 copies à jour, et le leader est toujours choisi parmi elles.</li>
+<li><b>Présent mais déclaré en échec :</b> le leader a écrit le message dans son journal, mais la confirmation n’est jamais arrivée, car la deuxième copie a disparu entre-temps. Le producteur ne peut pas distinguer ce cas d’une vraie perte et déclare l’échec. Un essai 4 court le confirme : ses 38 messages de ce type ont tous été créés entre 00:54:04 et 00:54:06, au moment précis où kafka-2 s’arrêtait. Une application qui renverrait ces paiements créerait des doublons : il faut dédupliquer sur <code>tx_id</code>.</li>
+<li><b>Rôle de la clé.</b> La dernière ligne vaut 0 : chaque carte reste sur une seule partition, même pendant les pannes, car la partition dépend du hachage de la clé et non du leader. L’ordre des paiements d’une carte est donc conservé.</li>
 </ul>
 
-<h2>5. Parallélisme et lag (étape 6)</h2>
-<div class="duo"><figure><img src="img/e6a.png"><figcaption>Figure 6. Aucun consommateur (lag de 23 à 46), puis trois.</figcaption></figure>
-<div><figure><img src="img/e6b.png"><figcaption>Figure 7. Après l'arrêt d'un consommateur.</figcaption></figure><figure><img src="img/e6c.png"><figcaption>Figure 8. Avec 8 consommateurs, 2 sont inactifs.</figcaption></figure></div></div>
-<p>Avec <b>3 consommateurs</b>, chacun reçoit 2 partitions (4-5, 2-3, 0-1), et le retard accumulé, 207 messages au total, retombe à 0 ou 1. Après l'arrêt d'un membre, le <b>rebalancing</b> donne 3 partitions à chacun des 2 restants (3-4-5 et 0-1-2), et le lag reste à 0 ou 1 : 2 consommateurs suffisent pour 20 paiements/s. Avec <b>8 consommateurs</b>, nous l'avons vérifié : 6 en ont une et <b>2 en ont zéro</b>, ils restent inactifs. Une partition n'est lue que par un membre du groupe ; pour aller plus loin, il faut plus de partitions.</p>
+<h2><span class="n">05.</span>Parallélisme et lag (étape 6)</h2>
+<div class="duo"><figure><img src="img/e6a.png"><figcaption>Figure 7. Aucun consommateur (lag de 23 à 46), puis trois.</figcaption></figure>
+<div><figure><img src="img/e6b.png"><figcaption>Figure 8. Après l’arrêt d’un consommateur.</figcaption></figure><figure><img src="img/e6c.png"><figcaption>Figure 9. Avec 8 consommateurs, 2 sont inactifs.</figcaption></figure></div></div>
+<p>Avec <b>3 consommateurs</b>, chacun reçoit 2 partitions (4-5, 2-3, 0-1), et le retard accumulé, 207 messages au total, retombe à 0 ou 1. Après l’arrêt d’un membre, le <b>rebalancing</b> donne 3 partitions à chacun des 2 restants (3-4-5 et 0-1-2), et le lag reste à 0 ou 1 : 2 consommateurs suffisent pour 20 paiements/s. Avec <b>8 consommateurs</b>, nous l’avons vérifié : 6 en ont une et <b>2 en ont zéro</b>, ils restent inactifs. Une partition n’est lue que par un membre du groupe ; pour aller plus loin, il faut plus de partitions.</p>
 
-<h2>6. Question de synthèse</h2>
-<div class="syn"><b>Proposition : 5 brokers, 5 contrôleurs séparés, réplication 5, <code>min.insync.replicas=3</code>, <code>acks=all</code>.</b>
+<h2><span class="n">06.</span>Question de synthèse</h2>
+<div class="syn"><b>Proposition : 5 brokers, 5 contrôleurs séparés, réplication 5, <code>min.insync.replicas=3</code>, <code>acks=all</code>.</b>
 Après 2 pannes, il reste 3 copies à jour, donc le minimum est atteint et les paiements sont encore acceptés.
-Côté contrôleurs, 2f + 1 avec f = 2 donne 5 : les 3 survivants gardent la majorité et élisent les nouveaux leaders.
-Chaque paiement confirmé existe en 3 copies au moins : il survit même à la perte définitive de 2 disques, ce qu'une réplication 4 avec un minimum de 2 ne garantirait pas.
+Côté contrôleurs, 2f + 1 avec f = 2 donne 5 : les 3 survivants gardent la majorité et élisent les nouveaux leaders.
+Chaque paiement confirmé existe en 3 copies au moins : il survit même à la perte définitive de 2 disques, ce qu’une réplication 4 avec un minimum de 2 ne garantirait pas.
 Le prix est de 5 copies à stocker et un peu plus de latence.</div>
 </body></html>
