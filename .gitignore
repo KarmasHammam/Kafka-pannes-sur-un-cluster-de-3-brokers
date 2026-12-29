@@ -1,3 +1,5 @@
 .venv/
 __pycache__/
 /confirmes.txt
+# copies telechargees a la racine : les versions a jour sont dans rapport/
+/*.pdf
